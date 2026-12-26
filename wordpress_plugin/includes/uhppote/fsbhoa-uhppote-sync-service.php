@@ -419,6 +419,13 @@ function fsbhoa_schedule_sync_events() {
 
     foreach ($targets as $hook => $time_str) {
         $next_run_timestamp = wp_next_scheduled($hook);
+
+        // An overdue event is waiting for wp-cron to run it. Leave it alone, or
+        // the reschedule below would delete tonight's run before it happens
+        // (missed 7 nights from 2026-11-30 to 2026-12-26; same check as V2).
+        if ($next_run_timestamp && $next_run_timestamp <= time()) {
+            continue;
+        }
         
         // Calculate what the "Ideal" next run should be in local time
         $ideal_time = new DateTime('today ' . $time_str, $timezone);
