@@ -29,7 +29,8 @@ class Fsbhoa_Business_Hours_REST_API {
         register_rest_route( 'fsbhoa/v1', '/business-hours', array(
             'methods'             => 'GET',
             'callback'            => array( $this, 'get_business_hours' ),
-            'permission_callback' => array( 'Fsbhoa_Verification_REST_API', 'api_key_permission_check' ),
+            // The key check of the verification API: static in V2, an instance method in V1 (kiosk key); an instance works for both.
+            'permission_callback' => array( new Fsbhoa_Verification_REST_API(), 'api_key_permission_check' ),
             'args'                => array(
                 'from' => array( 'required' => false, 'validate_callback' => function ( $v ) { return (bool) preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ); } ),
                 'days' => array( 'required' => false, 'validate_callback' => function ( $v ) { return is_numeric( $v ) && $v >= 1 && $v <= self::MAX_DAYS; } ),
