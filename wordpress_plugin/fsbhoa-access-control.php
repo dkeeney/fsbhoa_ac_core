@@ -161,6 +161,7 @@ if ( ! function_exists( 'get_screen_option' ) ) {
 
 //   -- API ---
 require_once FSBHOA_AC_PLUGIN_DIR . 'includes/api/class-fsbhoa-verification-rest-api.php';
+require_once FSBHOA_AC_PLUGIN_DIR . 'includes/api/class-fsbhoa-business-hours-rest-api.php';
 
 /**
  * Begins execution of the plugin's admin parts.
@@ -304,6 +305,11 @@ function fsbhoa_ac_api_init() {
     if (class_exists('Fsbhoa_Verification_REST_API')) {
         $verification_api = new Fsbhoa_Verification_REST_API();
         $verification_api->register_routes();
+    }
+    // Opening hours for other systems (lighting "Follow Business Hours"): /business-hours.
+    if (class_exists('Fsbhoa_Business_Hours_REST_API')) {
+        $business_hours_api = new Fsbhoa_Business_Hours_REST_API();
+        $business_hours_api->register_routes();
     }
     
     // Any other true REST API handlers would be initialized here in the future.
